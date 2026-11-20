@@ -11,7 +11,7 @@ export type Course = {
    * Text, ktorý sa kreslí do plagátu kurzu na mieste dátumu (plagát je obrázok
    * s prázdnym miestom, pozri CoursePoster):
    *   1 riadok  – napr. ["2. 2. – 15. 3. 2027"] alebo ["INDIVIDUÁLNE TERMÍNY"]
-   *   2 riadky  – malý zlatý + veľký biely, napr. ["ŠTART ZAČIATKOM", "FEBRUÁRA 2027"]
+   *   2 riadky  – malý zlatý + veľký biely, napr. ["ŠTART", "1. FEBRUÁRA 2027"]
    *   3 dátumy  – pri plagátoch s tromi stĺpcami (príprava / prax / korekcia)
    */
   poster?: string[];
@@ -20,7 +20,7 @@ export type Course = {
 const INDIVIDUAL = "Individuálne termíny";
 
 export const COURSES: Course[] = [
-  { name: "The Art of PMU", slug: "the-art-of-pmu", term: "Štart začiatkom februára 2027", poster: ["ŠTART ZAČIATKOM", "FEBRUÁRA 2027"] },
+  { name: "The Art of PMU", slug: "the-art-of-pmu", term: "Štart 1. februára 2027", poster: ["ŠTART", "1. FEBRUÁRA 2027"] },
   { name: "Tri Techniky Obočia", slug: "tri-techniky-obocia", term: INDIVIDUAL, poster: ["INDIVIDUÁLNE TERMÍNY"] },
   { name: "Hyperrealistické Obočie", slug: "hyperrealisticke-obocie", term: INDIVIDUAL, poster: ["INDIVIDUÁLNE"] },
   { name: "Master Class: PMU Očných Liniek", slug: "pmu-ocnych-liniek", term: INDIVIDUAL, poster: ["INDIVIDUÁLNE"] },

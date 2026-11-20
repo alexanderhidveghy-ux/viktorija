@@ -6,7 +6,7 @@ import { escapeHtml, sendEmail, hasEmailConfig, confirmationLayout, CONFIRMATION
 // Best-effort: the booking is already persisted client-side before this is called.
 export async function POST(request: Request) {
     try {
-        const { name, email, phone, message, dateLabel, timeLabel, privacyConsent } = await request.json();
+        const { name, email, phone, procedure, message, dateLabel, timeLabel, privacyConsent } = await request.json();
 
         if (privacyConsent !== true) {
             return NextResponse.json({ error: "Súhlas so spracovaním osobných údajov je povinný." }, { status: 400 });
@@ -25,6 +25,7 @@ export async function POST(request: Request) {
         const textBody =
             `Nová rezervácia zo štúdia\n\n` +
             `Meno: ${name}\nTelefón: ${phone}\nEmail: ${email || "Neuvedené"}\n` +
+            `Procedúra: ${procedure || "Neuvedené"}\n` +
             `Termín: ${dateText}\nČas: ${timeText}\n\n` +
             `Súhlas so spracovaním osobných údajov: áno\n\n` +
             `Správa:\n${message || "Neuvedené"}`;
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
             <p><strong>Meno:</strong> ${escapeHtml(name)}</p>
             <p><strong>Telefón:</strong> ${escapeHtml(phone)}</p>
             <p><strong>Email:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : "<em>Neuvedené</em>"}</p>
+            <p><strong>Procedúra:</strong> ${procedure ? escapeHtml(procedure) : "<em>Neuvedené</em>"}</p>
             <p><strong>Termín:</strong> ${dateLabel ? escapeHtml(dateLabel) : "<em>Neuvedené</em>"}</p>
             <p><strong>Čas:</strong> ${timeLabel ? escapeHtml(timeLabel) : "<em>Neuvedené</em>"}</p>
             <p><strong>Súhlas so spracovaním osobných údajov:</strong> áno</p>

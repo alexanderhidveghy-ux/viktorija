@@ -7,7 +7,7 @@ import { GraduationCap, Sparkles } from "lucide-react";
 import { courseBySlug } from "@/lib/academy-dates";
 
 // The one floating call-to-action on every page: on the academy it opens the course
-// application ("Chcem kurz"), everywhere else the booking form ("Chcem procedúru").
+// application ("Idem sa vzdelávať"), everywhere else the booking form ("Objednať sa").
 // The popups are loaded on the first tap/hover, so they cost nothing on page load.
 const loadBooking = () => import("@/app/sluzby/(kategorie)/_components/BookingModal");
 const loadCourse = () => import("@/app/academia/_components/CourseApplicationModal");
@@ -40,7 +40,7 @@ export default function FloatingCta() {
                 onFocus={warmUp}
                 className="group fixed bottom-5 right-4 md:bottom-8 md:right-8 z-50 flex items-center gap-3 rounded-full border border-gold/40 bg-[#1D0E22] px-6 py-3.5 font-marcellus text-sm uppercase tracking-widest text-gold shadow-2xl transition-all duration-300 hover:scale-105 hover:border-gold hover:text-white active:scale-95"
             >
-                {isAcademy ? "Chcem kurz" : "Chcem procedúru"}
+                {isAcademy ? "Idem sa vzdelávať" : "Objednať sa"}
                 <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </button>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
 import { X, Phone, CheckCircle, AlertCircle, Loader2, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
@@ -14,6 +15,20 @@ const MONTHS_SK = [
     "júla", "augusta", "septembra", "októbra", "novembra", "decembra"
 ];
 
+// Procedúry na výber v rezervácii. `path` = stránka, na ktorej je procedúra už predvybraná.
+const PROCEDURES = [
+    { label: "Permanentný make-up – obočie", path: "/sluzby/permanentny-makeup/obocie" },
+    { label: "Permanentný make-up – pery", path: "/sluzby/permanentny-makeup/pery" },
+    { label: "Permanentný make-up – očné linky", path: "/sluzby/permanentny-makeup/ocne-linky" },
+    { label: "Dermopigmentácia", path: "/sluzby/permanentny-makeup/dermopigmentacia" },
+    { label: "Odstraňovanie PMU", path: "/sluzby/odstranovanie-pmu" },
+    { label: "Nastreľovanie náušníc", path: "/sluzby/nastrelovanie-nausnic" },
+    { label: "Beauty therapy", path: "/sluzby/beauty-therapy" },
+    { label: "Iné / potrebujem poradiť", path: null },
+];
+
+const WHATSAPP_NUMBER = "421907796562";
+
 interface BookingModalProps {
     isOpen: boolean;
     onClose: () => void;
@@ -22,6 +37,10 @@ interface BookingModalProps {
 }
 
 export default function BookingModal({ isOpen, onClose, title = "Objednať sa", defaultMessage = "" }: BookingModalProps) {
+    const pathname = usePathname();
+    // opened from a procedure's own page, that procedure is already picked
+    const pageProcedure = PROCEDURES.find((p) => p.path === pathname)?.label ?? "";
+    const [procedure, setProcedure] = useState(pageProcedure);
     const [preferredDate, setPreferredDate] = useState("");
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
@@ -60,6 +79,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
     // Reset form when modal closes
     useEffect(() => {
         if (!isOpen) {
+            setProcedure(pageProcedure);
             setPreferredDate("");
             setName("");
             setPhone("");
@@ -69,7 +89,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
             setTurnstileToken("");
             setPrivacyConsent(false);
         }
-    }, [isOpen, defaultMessage]);
+    }, [isOpen, defaultMessage, pageProcedure]);
 
     // Format an ISO date (YYYY-MM-DD from the date input) into a Slovak label.
     const formatPreferredDate = (iso: string) => {
@@ -80,15 +100,21 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setStatus("submitting");
         setErrorMsg("");
 
+        if (!privacyConsent) {
+            setStatus("error");
+            setErrorMsg("Pre odoslanie je potrebný súhlas so spracovaním osobných údajov.");
+            return;
+        }
+
+        // WhatsApp is how the booking reaches the salon, so it opens first – right
+        // in the tap, before anything is awaited. Opened later (after the requests
+        // below) phones block it as a pop-up and the message never gets sent.
+        setStatus("submitting");
+        handleWhatsAppRedirect();
+
         try {
-            if (!privacyConsent) {
-                setStatus("error");
-                setErrorMsg("Pre odoslanie je potrebný súhlas so spracovaním osobných údajov.");
-                return;
-            }
 
             // Anti-bot verification before writing to the database
             if (TURNSTILE_ENABLED) {
@@ -96,6 +122,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ token: turnstileToken }),
+                    keepalive: true,
                 });
                 if (!verifyRes.ok) {
                     setStatus("error");
@@ -106,6 +133,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
 
             // Insert booking (preferred date stored in the message — no time slot)
             const fullMessage = [
+                procedure ? `Procedúra: ${procedure}` : null,
                 preferredDate ? `Preferovaný termín: ${formatPreferredDate(preferredDate)}` : null,
                 message || null,
                 "Súhlas so spracovaním osobných údajov: áno",
@@ -113,8 +141,8 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                 .filter(Boolean)
                 .join("\n\n");
 
-            // Copy for the old CMS (AEB Supabase) – best-effort only: the email and
-            // the WhatsApp message below must go out even if that database refuses it.
+            // Copy for the old CMS (AEB Supabase) – best-effort only: the email
+            // below must go out even if that database refuses it.
             try {
                 const { data: booking, error: bookingError } = await supabase
                     .from("viktorija_bookings")
@@ -132,15 +160,17 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                 console.error("CMS booking copy failed", cmsError);
             }
 
-            // Besides the CMS, email the salon (await before any WhatsApp app-switch
-            // so a mobile navigation can't interrupt the request). Best-effort.
+            // A copy by email, in case the client never presses send in WhatsApp.
+            // keepalive: the phone has usually switched to WhatsApp by now. Best-effort.
             try {
                 await fetch("/api/booking-email", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
+                    keepalive: true,
                     body: JSON.stringify({
                         name,
                         phone,
+                        procedure: procedure || null,
                         message: message || null,
                         dateLabel: preferredDate ? formatPreferredDate(preferredDate) : null,
                         timeLabel: null,
@@ -152,10 +182,6 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
             }
 
             setStatus("success");
-            // Besides saving to the CMS, open a prefilled WhatsApp message to the salon.
-            // (Booking is already saved at this point; on desktop pop-up blockers may
-            //  defer this to the manual WhatsApp button on the success screen.)
-            handleWhatsAppRedirect();
         } catch {
             setStatus("error");
             setErrorMsg("Niečo sa pokazilo. Skúste to znova alebo zavolajte.");
@@ -165,11 +191,9 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
     const handleWhatsAppRedirect = () => {
         const dateStr = preferredDate ? formatPreferredDate(preferredDate) : "Individuálny termín";
 
-        const text = `Dobrý deň, rada by som si potvrdila rezerváciu u Viktorije Kendry.\n\n👤 Meno: ${name}\n📞 Telefón: ${phone}\n📅 Preferovaný termín: ${dateStr}${message ? `\n\n💬 Správa: ${message}` : ''}`;
+        const text = `Dobrý deň, rada by som sa objednala u Viktorije Kendry.\n\n✨ Procedúra: ${procedure || "Neuvedená"}\n👤 Meno: ${name}\n📞 Telefón: ${phone}\n📅 Preferovaný termín: ${dateStr}${message ? `\n\n💬 Správa: ${message}` : ''}`;
 
-        const encodedText = encodeURIComponent(text);
-        const whatsappUrl = `https://wa.me/421907796562?text=${encodedText}`;
-        window.open(whatsappUrl, "_blank");
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
     };
 
     return (
@@ -218,7 +242,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                                         Ďakujeme!
                                     </h4>
                                     <p className="font-montserrat text-white/70 text-sm max-w-sm">
-                                        Vaša rezervácia bola odoslaná. Pre rýchlejšie potvrdenie ma môžete kontaktovať priamo cez WhatsApp.
+                                        V aplikácii WhatsApp sa Vám otvorila pripravená správa s rezerváciou, stačí ju odoslať. Ak sa WhatsApp neotvoril, použite tlačidlo nižšie.
                                     </p>
                                     <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm pt-4">
                                         <button
@@ -241,7 +265,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                                     <div className="flex flex-col space-y-5">
                                         <div className="flex flex-col items-center text-center space-y-4">
                                             <p className="font-montserrat text-white/70 text-sm leading-relaxed">
-                                                Vyberte preferovaný termín a vyplňte kontaktné údaje. V prípade potreby ma môžete kontaktovať aj telefonicky.
+                                                Vyplňte krátky rezervačný formulár. Následne Vás budem kontaktovať a spoločne si potvrdíme termín. Ak potrebujete rýchlejšiu odpoveď, môžete mi zavolať.
                                             </p>
                                             <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-gold/40 shadow-lg">
                                                 <Image
@@ -264,6 +288,29 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
 
                                         {/* Form */}
                                         <form onSubmit={handleSubmit} className="space-y-4">
+                                            {/* Procedure */}
+                                            <div className="space-y-1">
+                                                <label htmlFor="booking-procedure" className="font-montserrat text-[11px] uppercase tracking-widest text-white/50 ml-1">
+                                                    Procedúra
+                                                </label>
+                                                <select
+                                                    id="booking-procedure"
+                                                    value={procedure}
+                                                    onChange={(e) => setProcedure(e.target.value)}
+                                                    required
+                                                    className={`w-full bg-white/5 border border-gold/30 rounded-lg px-4 py-3 font-montserrat font-light text-sm focus:border-gold focus:outline-none transition-colors [color-scheme:dark] ${procedure ? "text-white" : "text-white/40"}`}
+                                                >
+                                                    <option value="" disabled className="bg-[#1D0E22] text-white/50">
+                                                        Vyberte procedúru
+                                                    </option>
+                                                    {PROCEDURES.map((p) => (
+                                                        <option key={p.label} value={p.label} className="bg-[#1D0E22] text-white">
+                                                            {p.label}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+
                                             {/* Preferred date */}
                                             <div className="space-y-1">
                                                 <label className="font-montserrat text-[11px] uppercase tracking-widest text-white/50 ml-1">
@@ -322,7 +369,7 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
 
                                             <button
                                                 type="submit"
-                                                disabled={status === "submitting" || !preferredDate || !privacyConsent || (TURNSTILE_ENABLED && !turnstileToken)}
+                                                disabled={status === "submitting" || !procedure || !preferredDate || !privacyConsent || (TURNSTILE_ENABLED && !turnstileToken)}
                                                 className="w-full bg-gold text-[#1D0E22] font-marcellus uppercase tracking-widest py-3 rounded-lg hover:bg-gold/90 transition-colors text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                             >
                                                 {status === "submitting" ? (
@@ -334,6 +381,9 @@ export default function BookingModal({ isOpen, onClose, title = "Objednať sa", 
                                                     "Odoslať"
                                                 )}
                                             </button>
+                                            <p className="font-montserrat text-[11px] text-white/45 text-center leading-relaxed">
+                                                Po odoslaní sa Vám otvorí WhatsApp s pripravenou správou.
+                                            </p>
                                         </form>
                                     </div>
                                 </div>
