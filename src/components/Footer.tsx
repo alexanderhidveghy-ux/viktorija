@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
+import AccessPhotoArrows, { ACCESS_PHOTO } from "@/components/AccessPhotoArrows";
 
 import { openingHoursForDisplay as openingHours } from "@/lib/business";
 
@@ -99,12 +100,15 @@ export default function Footer() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full h-full min-h-[400px]">
                     <div className="relative w-full h-full min-h-[300px] sm:min-h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                         <Image
-                            src="/shared/mapa.jpeg"
-                            alt="Mapa prístupu"
+                            src={ACCESS_PHOTO}
+                            alt="Prístup k budove Twin City Tower s vyznačenými vchodmi"
                             fill
                             sizes="(max-width: 640px) 100vw, 25vw"
-                            className="object-cover"
+                            className="object-cover object-bottom sm:object-center"
                         />
+                        {/* na mobile je rámček nízky: fotka aj šípky sa držia spodku, kde sú vchody */}
+                        <AccessPhotoArrows align="bottom" className="sm:hidden" />
+                        <AccessPhotoArrows className="hidden sm:block" />
                     </div>
                     <div className="w-full h-full min-h-[300px] sm:min-h-full rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                         <GoogleMapEmbed title="Viktorija Kendra - mapa vo footeri" />

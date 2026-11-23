@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useCallback } from "react";
+import AccessPhotoArrows, { ACCESS_PHOTO } from "@/components/AccessPhotoArrows";
 
 interface LightboxProps {
     isOpen: boolean;
@@ -106,6 +107,8 @@ export default function Lightbox({
                                     className="object-contain"
                                     priority
                                 />
+                                {/* the access photo keeps its entrance arrows when enlarged */}
+                                {images[currentIndex] === ACCESS_PHOTO && <AccessPhotoArrows fit="contain" />}
 
                                 {/* Counter */}
                                 <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-white/40 font-marcellus tracking-widest text-sm">

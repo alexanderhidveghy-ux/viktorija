@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import LightboxImage from "@/components/LightboxImage";
+import AccessPhotoArrows, { ACCESS_PHOTO } from "@/components/AccessPhotoArrows";
 import TurnstileWidget, { TURNSTILE_ENABLED } from "@/components/TurnstileWidget";
 import PrivacyConsentCheckbox from "@/components/PrivacyConsentCheckbox";
 
@@ -168,11 +169,12 @@ export default function KontaktPage() {
                 <div className="hidden md:grid lg:col-span-8 grid-cols-1 sm:grid-cols-2 gap-4 h-[600px] w-full">
                     <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                         <LightboxImage
-                            src="/shared/mapa.jpeg"
-                            alt="Mapa prístupu"
+                            src={ACCESS_PHOTO}
+                            alt="Prístup k budove Twin City Tower s vyznačenými vchodmi"
                             fill
                             className="object-cover"
                         />
+                        <AccessPhotoArrows />
                     </div>
                     <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                         <GoogleMapEmbed title="Viktorija Kendra - kontakt mapa" />
