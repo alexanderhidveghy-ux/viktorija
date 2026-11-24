@@ -235,7 +235,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const post = BLOG_POSTS.find(p => p.slug === slug);
     if (!post) return { title: "Článok nenájdený | Blog | Viktorija Kendra" };
     return {
-        title: `${post.title} | Blog | Viktorija Kendra`,
+        title: `${post.title} | Viktorija Kendra`,
         description: post.excerpt,
         alternates: { canonical: `/blog/${post.slug}` },
         openGraph: {

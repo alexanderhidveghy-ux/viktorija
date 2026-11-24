@@ -12,7 +12,7 @@ import CourseApplicationForm from "./_components/CourseApplicationForm";
 import RevealGroup from "@/components/RevealGroup";
 
 export const metadata: Metadata = {
-    title: "Kurzy permanentného make-upu Bratislava | Viktorija Kendra Academia",
+    title: "Kurzy permanentného make-upu Bratislava | Viktorija Kendra",
     description: "Certifikované kurzy permanentného make-upu. Profesionálne vzdelávanie pre začiatočníčky aj pokročilé.",
     alternates: { canonical: "/academia" },
 };

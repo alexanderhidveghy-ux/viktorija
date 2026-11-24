@@ -6,7 +6,7 @@ import PlayableVideo from "@/components/PlayableVideo";
 import TatraBankaBanner from "@/app/academia/_components/TatraBankaBanner";
 
 export const metadata: Metadata = {
-    title: "Master Class: Permanentný Make-up Pier | Viktorija Kendra Academia",
+    title: "Kurz permanentného make-upu pier | Viktorija Kendra Academia",
     description: "Špecializačný kurz zameraný na moderné techniky pier, ombré a kórejské pery pre pokročilých artistov.",
     alternates: { canonical: "/academia/pmu-pier" },
 };

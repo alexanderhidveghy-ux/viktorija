@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // www -> bez www (jedna verzia webu pre Google)
+      { source: "/:path*", has: [{ type: "host", value: "www.viktorija.sk" }], destination: "https://viktorija.sk/:path*", permanent: true },
+
       // Internal rename (kept)
       { source: "/sluzby/kozmetika", destination: "/sluzby/beauty-therapy", permanent: true },
 
