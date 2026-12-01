@@ -3,7 +3,7 @@ import NausniceContent from "./NausniceContent";
 
 export const metadata: Metadata = {
     title: "Nastreľovanie náušníc Bratislava | Viktorija Kendra",
-    description: "Profesionálne nastreľovanie náušníc pre deti aj dospelých. Estetické umiestnenie, maximálna hygiena a sterilita.",
+    description: "Nastreľovanie náušníc a prepichnutie uší v Bratislave pre bábätká, deti aj dospelých. Systém STUDEX, chirurgická oceľ 316LVM. Obe uši s náušnicami 68 €.",
     alternates: { canonical: "/sluzby/nastrelovanie-nausnic" },
 };
 

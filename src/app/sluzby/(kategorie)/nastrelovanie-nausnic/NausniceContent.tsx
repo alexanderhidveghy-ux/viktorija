@@ -133,9 +133,12 @@ export default function NausniceContent() {
 
                     {/* ═══ Úvod ═══ */}
                     <div className="space-y-1">
-                        <h1 className="font-marcellus text-3xl text-[#1D0E22] uppercase">Nastreľovanie náušníc</h1>
+                        <h1 className="font-marcellus text-3xl text-[#1D0E22] uppercase">Nastreľovanie náušníc v Bratislave</h1>
                         <p>
                             Náušnice sú často prvým jemným detailom, ktorým žena alebo dieťa vyjadruje svoju osobnosť, štýl a estetické cítenie.
+                        </p>
+                        <p>
+                            Náušnice nastreľujem bábätkám, deťom aj dospelým už viac ako 25 rokov, v salóne v Twin City Tower na Mlynských Nivách 10 v Bratislave.
                         </p>
                         <p>
                             Aj preto vnímam nastreľovanie náušníc nie len ako technický úkon, ale ako malý estetický rituál, pri ktorom je dôležitá presnosť, pokoj a citlivý prístup.
@@ -202,9 +205,9 @@ export default function NausniceContent() {
                                 </motion.div>
                             </button>
                         </div>
-                        <h4 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-1 pt-4">
+                        <h2 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-1 pt-4">
                             Priebeh procedúry
-                        </h4>
+                        </h2>
                         <p>
                             Každému klientovi venujem individuálnu pozornosť a dostatok času, aby celý proces prebehol pokojne, komfortne a s dôrazom na estetický výsledok.
                         </p>
@@ -228,12 +231,12 @@ export default function NausniceContent() {
 
                     {/* ═══ Domáca starostlivosť ═══ */}
                     <div className="space-y-1">
-                        <h4 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider">Domáca starostlivosť</h4>
+                        <h2 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider">Domáca starostlivosť</h2>
                         <p>
                             Správna starostlivosť po nastrelení náušníc je dôležitou súčasťou hojenia a ovplyvňuje komfort aj výsledný stav prepichnutého miesta.
                         </p>
 
-                        <h5 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Odporúčania po procedúre</h5>
+                        <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Odporúčania po procedúre</h3>
                         <ul className="space-y-1 my-2.5 pl-1">
                             <li className="flex gap-1.5"><span className="text-gold text-lg leading-none">✦</span><span>V deň procedúry neodporúčam umývanie vlasov.</span></li>
                             <li className="flex gap-1.5"><span className="text-gold text-lg leading-none">✦</span>
@@ -253,13 +256,13 @@ export default function NausniceContent() {
                             Počas prvých dvoch týždňov môžete dezinfekciu aplikovať aj 3–4× denne, aby sa čerstvé miesto hojilo pokojne a čisto.
                         </p>
 
-                        <h5 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Čomu sa počas hojenia vyhnúť</h5>
+                        <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Čomu sa počas hojenia vyhnúť</h3>
                         <ul className="space-y-1 my-2.5 pl-1">
                             <li className="flex gap-1.5"><span className="text-gold text-lg leading-none">✦</span><span>bazén odporúčam vynechať približne 5 dní,</span></li>
                             <li className="flex gap-1.5"><span className="text-gold text-lg leading-none">✦</span><span>kúpanie v jazerách a prírodných vodách približne 1 mesiac.</span></li>
                         </ul>
 
-                        <h5 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Výmena náušníc</h5>
+                        <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Výmena náušníc</h3>
                         <p>
                             Po uplynutí odporúčanej doby je možné náušnice jemným, ale pevným potiahnutím otvoriť a vybrať. Pred výmenou odporúčam:
                         </p>
@@ -275,9 +278,38 @@ export default function NausniceContent() {
                         </p>
                     </div>
 
+                    {/* ═══ Časté otázky ═══ */}
+                    <div className="space-y-1">
+                        <h2 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider">Časté otázky</h2>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Koľko stojí nastreľovanie náušníc?</h3>
+                            <p>Klasické nastreľovanie oboch uší stojí 68 € vrátane páru univerzálnych náušníc. Jedna dierka s párom náušníc stojí 44 €, bez náušníc 24 € a každá ďalšia dierka od tretej 18 €. Celý cenník nájdete nižšie.</p>
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Nastreľujete náušnice aj bábätkám a malým deťom?</h3>
+                            <p>Áno. Pre malé dievčatká a citlivejšie klientky používam veľmi tichý systém STUDEX. Pre bábätká odporúčam Baby Box s jemným, krátkym a tenkým hrotom (52 €).</p>
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Robíte aj prepichnutie helixu alebo chrupavky?</h3>
+                            <p>Áno. Pri helixe a chrupavke je hojenie dlhšie, náušnice preto nechajte minimálne 9 týždňov, často aj dlhšie.</p>
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Ako dlho trvá procedúra?</h3>
+                            <p>Na jednu procedúru si vyhradzujem približne 30 minút vrátane konzultácie, zakreslenia miesta vpichu a dezinfekcie.</p>
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Ako dlho sa hojí prepichnuté ucho?</h3>
+                            <p>Pri klasickom prepichnutí nechajte náušnice minimálne 6 týždňov, pri helixe a chrupavke minimálne 9 týždňov.</p>
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-marcellus text-lg text-[#1D0E22] uppercase tracking-wider pt-2">Kde nastreľujete náušnice?</h3>
+                            <p>V salóne v Twin City Tower, Mlynské Nivy 10, 821 09 Bratislava.</p>
+                        </div>
+                    </div>
+
                     {/* ═══ Galéria – Deti ═══ */}
                     <div className="pt-8 border-t border-black/5">
-                        <h4 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-6">Deti</h4>
+                        <h2 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-6">Deti</h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {DETI_IMAGES.map((src, idx) => (
                                 <div
@@ -298,7 +330,7 @@ export default function NausniceContent() {
 
                     {/* ═══ Galéria – Dospelí ═══ */}
                     <div className="pt-8 border-t border-black/5">
-                        <h4 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-6">Dospelí</h4>
+                        <h2 className="font-marcellus text-2xl text-[#1D0E22] uppercase tracking-wider mb-6">Dospelí</h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {DOSPELI_IMAGES.map((src, idx) => (
                                 <div
@@ -324,13 +356,13 @@ export default function NausniceContent() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div className="space-y-10 bg-white/30 p-8 rounded-2xl">
                         <div className="text-center space-y-2 mb-8">
-                            <h3 className="font-marcellus text-3xl text-[#1D0E22] uppercase tracking-widest">Nastreľovanie náušníc</h3>
+                            <h2 className="font-marcellus text-3xl text-[#1D0E22] uppercase tracking-widest">Cenník nastreľovania náušníc</h2>
                         </div>
 
                         <div className="space-y-8 font-montserrat text-[#1D0E22]">
                             {/* Profesionálne služby */}
                             <div className="space-y-4">
-                                <h4 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Profesionálne služby</h4>
+                                <h3 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Profesionálne služby</h3>
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-start gap-4">
                                         <div className="space-y-1">
@@ -366,7 +398,7 @@ export default function NausniceContent() {
 
                             {/* Výber náušníc */}
                             <div className="space-y-4">
-                                <h4 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Výber náušníc</h4>
+                                <h3 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Výber náušníc</h3>
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-start gap-4">
                                         <p className="font-medium text-sm">Univerzálne nastreľovacie náušnice – pár</p>
@@ -395,7 +427,7 @@ export default function NausniceContent() {
 
                             {/* Hygiena a starostlivosť */}
                             <div className="space-y-4">
-                                <h4 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Hygiena a starostlivosť</h4>
+                                <h3 className="font-marcellus text-lg uppercase tracking-wider border-b border-gold/10 pb-1">Hygiena a starostlivosť</h3>
                                 <div className="flex justify-between items-center gap-4">
                                     <p className="font-medium text-sm">Dezinfekcia (6 g)</p>
                                     <span className="font-bold whitespace-nowrap">4 €</span>
