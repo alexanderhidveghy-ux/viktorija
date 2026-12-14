@@ -8,12 +8,18 @@ type BlogPost = {
     id: number;
     title: string;
     excerpt: string;
-    image: string;
+    image?: string;
     imagePosition?: string;
     slug: string;
 };
 
 const BLOG_POSTS: BlogPost[] = [
+    {
+        id: 7,
+        title: "Prečo je permanentný make-up skvelou voľbou pre modernú ženu?",
+        excerpt: "Šetrí čas, omladí tvár, skryje nedokonalosti a dodá sebavedomie. Z čoho všetkého vám permanentný make-up pomôže.",
+        slug: "preco-je-permanentny-make-up-skvelou-volbou"
+    },
     {
         id: 1,
         title: "Čo sa deje s pokožkou v procese permanentného make-upu",
@@ -51,7 +57,7 @@ export default function BlogSection() {
                     </p>
                 </Reveal>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {BLOG_POSTS.map((post, i) => (
                         <Reveal
                             key={post.id}
@@ -68,7 +74,8 @@ export default function BlogSection() {
                                     background: "linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%)"
                                 }}
                             >
-                                {/* Image on top */}
+                                {/* Image on top (or title on beige when the post has no image) */}
+                                {post.image ? (
                                 <div className="relative w-full h-48 overflow-hidden flex-shrink-0">
                                     <Image
                                         src={post.image}
@@ -79,6 +86,11 @@ export default function BlogSection() {
                                         style={{ objectPosition: post.imagePosition ?? "50% 50%" }}
                                     />
                                 </div>
+                                ) : (
+                                    <div className="flex h-48 w-full flex-shrink-0 items-center justify-center bg-[#EEE3CE] px-6 text-center">
+                                        <span className="font-marcellus text-xl leading-snug text-[#1D0E22]">{post.title}</span>
+                                    </div>
+                                )}
                                 {/* Text content below */}
                                 <div className="p-6 flex flex-col flex-grow">
                                     <h3 className="font-prociono text-xl text-[#1D0E22] mb-3 group-hover:text-[#1D0E22]/80 transition-colors">

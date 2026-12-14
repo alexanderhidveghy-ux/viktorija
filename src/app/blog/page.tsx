@@ -11,7 +11,14 @@ export const metadata: Metadata = {
     alternates: { canonical: "/blog" },
 };
 
-const BLOG_POSTS = [
+const BLOG_POSTS: { id: number; title: string; excerpt: string; image?: string; slug: string; date: string }[] = [
+    {
+        id: 7,
+        title: "Prečo je permanentný make-up skvelou voľbou pre modernú ženu?",
+        excerpt: "Šetrí čas, omladí tvár, skryje nedokonalosti a dodá sebavedomie. Z čoho všetkého vám permanentný make-up pomôže.",
+        slug: "preco-je-permanentny-make-up-skvelou-volbou",
+        date: "14. decembra 2026"
+    },
     {
         id: 4,
         title: "Čo sa deje s pokožkou v procese permanentného make-upu",
@@ -68,6 +75,7 @@ export default function BlogPage() {
                                     }}
                                 >
                                     {/* Image */}
+                                    {post.image ? (
                                     <div className="relative w-full h-56 overflow-hidden">
                                         <Image
                                             src={post.image}
@@ -76,6 +84,11 @@ export default function BlogPage() {
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                     </div>
+                                    ) : (
+                                    <div className="flex h-56 w-full items-center justify-center bg-[#EEE3CE] px-8 text-center">
+                                        <span className="font-marcellus text-2xl leading-snug text-[#1D0E22]">{post.title}</span>
+                                    </div>
+                                    )}
 
                                     {/* Content */}
                                     <div className="p-6">

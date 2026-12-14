@@ -8,7 +8,45 @@ import LightboxImage from "@/components/LightboxImage";
 import BlogArticleContent from "@/components/BlogArticleContent";
 
 // Sample blog data - in production this would come from a CMS/database
-const BLOG_POSTS = [
+type BlogPostData = { id: number; title: string; excerpt: string; image?: string; slug: string; content: string; date: string };
+
+const BLOG_POSTS: BlogPostData[] = [
+    {
+        id: 7,
+        title: "Prečo je permanentný make-up skvelou voľbou pre modernú ženu?",
+        excerpt: "Šetrí čas, omladí tvár, skryje nedokonalosti a dodá sebavedomie. Z čoho všetkého vám permanentný make-up pomôže.",
+        slug: "preco-je-permanentny-make-up-skvelou-volbou",
+        content: `
+            <div class="my-10 space-y-2">
+            <p>Permanentný make-up je mladá procedúra, používa sa asi 30 rokov. Vychádza z tetovania, ktoré má naopak približne 3000 rokov. Prvýkrát som sa stretla s permanentným make-upom v roku 2000, keď som si dala urobiť obočie a očné linky. Dovtedy som nemala ani potuchy, o čo ide :-).</p>
+            <p>Permanentnému make-upu ako profesii sa venujem od roku 2011. Vyvíjal sa permanentný make-up, vyvíjala som sa s ním aj ja. Pri tejto procedúre pociťujem veľkú zodpovednosť. Prepáčte za výraz, ale veď robím žene na tvári „kérku“, ktorú si nezmyje ani neschová a musí prejsť aj procesom hojenia, ktorý trvá celý mesiac (je tu pomerne veľa nepohodlných faktorov).</p>
+            <p>Až po mesiaci vidno, či tvar a farba zákazníčke presne sedia. Po následných drobných korekciách upravený vzhľad vydrží asi 2 roky. Niekedy zákazníčky pozývam na druhú korekciu, ale najviac sa mi osvedčil postup rozložený na tri procedúry. Potrebujem čas, aby som sa zoznámila s výzorom zákazníčky, jej tvárou, pokožkou, farebnosťou a povahou.</p>
+            <p>Podľa mňa je najlepšou voľbou jemný permanentný make-up. Som za nežnosť v tvári. Ráno by sa dáma mala prebudiť prirodzene pekná, nie s hrubým PM, čo pripomína večerné líčenie. Pripúšťam, niekomu sa viac páči a aj pristane výrazný PM, ale vždy treba, aby bol urobený esteticky a vkusne.</p>
+            </div>
+            <h2>Prečo ja? Prečo by ste svoju tvár mali zveriť práve mne?</h2>
+            <p>Za 10 rokov práce s permanentným make-upom som si našla svoj štýl a filozofiu. Ku každej tvári pristupujem tvorivo, kladiem dôraz na estetickú stránku. Pri kreslení skíc hľadám, čo zákazníčke najviac pristane, a až keď to nájdem, predkreslím budúci tvar, ktorý jej predstavím a spoločne ho prekonzultujeme.</p>
+            <p>Mám rada aj módne trendy v PM, napríklad pri tvaroch obočia, ale viem, že nepristanú každej žene. Niektoré zákazníčky majú natoľko zaujímavé vlastné prirodzené črty, že nemá zmysel ich prerábať, lebo by sa vytratila ich osobnosť. Stačí SKRÁŠLIŤ, čo je dané. Nesiem zodpovednosť za pekný výsledok.</p>
+            <p>Pozývam vás do krásneho štúdia s pohodlnými ležadlami, jemnou hudbou, vynikajúcimi službami, profesionálnou starostlivosťou. Pozývam vás vychutnať si zážitok, ktorý skrášli telo aj dušu.</p>
+            <h2>Výhody permanentného make-upu</h2>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Šetrí čas</h3><p><em>Vstávam skôr, aby som sa namaľovala. Keď zaspím, líčim sa narýchlo po ceste. V priebehu dňa musím stále kontrolovať a upravovať líčenie. Keď som večer príliš unavená, idem spať nalíčená.</em></p><p>Permanentný make-up prináša do života komfort a denne dokáže ušetriť až 30 minút (20 minút ranné líčenie a 10 minút poctivé večerné odlíčenie). Netreba sa maľovať za jazdy a rozčuľovať sa, keď sa nedarí nakresliť symetrické obočie. Nemusíte sa zobúdzať skoro ráno, môžete si pospať.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Stálosť permanentného make-upu</h3><p><em>Tiene zašpinia všetko, čoho sa dotknú. Rúž zjete pri rozhovore alebo pri jedle, obočie si zotriete pri obliekaní, očné linky sa roztečú, keď sa rozplačete v kine. Líčenie treba neustále kontrolovať, venovať mu pozornosť a čas.</em></p><p>Permanentný make-up dokáže nahradiť šminky, je stály, nezotiera sa. Netreba sa stále pozerať do zrkadla a starať sa, či je všetko v poriadku.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Smutný a unavený výraz</h3><p><em>Konce obočia padajú dole a sú nižšie ako začiatok obočia. Kútiky pier smerujú nadol, pery sa zužujú do tenkej čiary. V mladosti majú pery živú červenú farbu, v zrelom veku nadobúdajú studený fialový odtieň alebo farbu strácajú, blednú. Oči blednú a stráca sa výraz.</em></p><p>Správne zvolený tvar obočia dokáže ubrať päť rokov. Nájdeme váš odtieň pier. Môže byť jemný alebo hlboký, sýty, v každom prípade oživí vašu ženskosť. Očné linky krásne olemujú oči a opticky tvár pozdvihnú, zmizne ďalších päť rokov. Na svoje okolie začnete pôsobiť ako pozitívna a otvorená osoba.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Jazvy a šrámy</h3><p><em>Stráca sa plochosť a farebnosť pokožky.</em></p><p>Najprv sa vynasnažíme vyrovnať jazvu a potom ju zafarbíme v tóne pokožky. Zbavíme vás nepohodlia a komplexov.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Neviem sa namaľovať</h3><p>Vytvoríme ideálnu formu, vynaložíme na to toľko času, koľko bude treba. A vy už nebudete o sebe pochybovať. Odteraz bude váš make-up vždy dokonalý.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Alergia</h3><p>Tento problém má len jediné riešenie. Pred procedúrou otestujeme alergické reakcie na zvolený odtieň pigmentu, ihly a ostatné produkty, ktoré použijeme pri procedúre.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Stále upravená</h3><p>Vždy pestovaný a svieži vzhľad aj ráno bez make-upu. Pomôže zotrieť z tváre únavu a uberie 5-6 rokov. Všetci blízki si budú myslieť, že poznáte tajomstvo krásy :).</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Keď sa odlíčim, strácam svoju tvár</h3><p>Po odlíčení sa tešíte zo svojej „prirodzenej“ krásy. Aj spať chodíte krásna. Ideálny zákrok pre dámy, ktoré nevedia byť nenalíčené.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Som moderná žena</h3><p>Vytvoríme PM najmodernejšími technikami. Môžete sa pochváliť pred kamoškami a na sociálnych sieťach. Vždy budete pekná a sebaistá.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Túžim po pozornosti</h3><p>Permanentný make-up upozorní na vašu esteticky krásnu tvár 24 /7. Budete vždy v centre pozornosti, lebo budete vkusne upravená.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Potrebujem zmenu</h3><p>Permanentný make-up je tetovanie na tvári – veľký krok ku zmene. Môžete si dať urobiť celú tvár: obočie, očné linky aj pery. V takom prípade budete mať pocit, že ste urobili veľa dôkladnej práce na ceste k novému životu. Získate novú, farebne zladenú tvár s harmonickými črtami.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Chcem si urobiť radosť</h3><p>Cena môjho PM odzrkadľuje veľké množstvo školení u špičkových, drahých PM umelcov a každodenné tréningy na umelej koži. Uvedomujem si, že PM je tetovanie na tvári, preto preberám plnú zodpovednosť za celý proces procedúry, aj za výsledok. Za 12 rokov praxe som si vybudovala vlastný štýl nanášania pigmentu, ktorého výsledkom sú jemné, prirodzené črty. Citlivo vnímam estetiku tváre. Pri tvorbe skíc vidím, ako sa mení tvár zákazníčky, vidím, aký rozdiel robí každý milimeter. Myslím, že ste urobili správne rozhodnutie, keď ste si vybrali mňa ako svojho PM umelca. Keď absolvujete procedúru, na vlastnej koži zažijete, čo znamená kompetentnosť, profesionalita a hodnota zodpovedajúca vynaloženým peniazom.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Milujem luxus</h3><p>Salón sa nachádza v srdci modernej biznis štvrte Bratislavy, v budove Twin City Tower. Je vkusne a esteticky zariadený. Je pre vás pripravený VIP servis a luxusná 2,5 hodinová kúra, kde budeme len my dve. V beauty branži mám veľmi dobrú povesť a som nositeľkou viacerých ocenení.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Chcem si dať urobiť permanentný make-up</h3><p>Urobím analýzu tváre, vyskúšame niekoľko návrhov, a tie nám odhalia, čo by sme mohli vylepšiť.</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Chcem späť svoju mladosť</h3><p>Permanentný make-up dokáže reálne osviežiť, rozjasniť a omladiť tvár. Dokonca lepšie ako botox. Každej dáme zrelšieho veku by som odporučila, aby si dala urobiť pery, pekný tvar a farba pridajú výrazu šarm a mladistvú koketnosť :-).</p></div>
+            <div class="rounded-2xl p-6 md:p-8 my-6 shadow-sm" style="background: linear-gradient(to bottom right, #F9F9F9 0%, #EEE3CE 100%);"><h3>Trpím komplexmi kvôli svojmu zovňajšku</h3><p><em>Treba niečo urobiť s mojou tvárou a upraviť nedokonalosti, aby som bola so sebou spokojná a šťastná.</em></p><p>Vypočujem si váš problém, urobím analýzu tváre, predkreslím budúci PM a spoločne odhalíme vašu krásu. Pretože každá žena je krásna. S permanentným make-upom budete chodiť s hrdo vztýčenou hlavou – veď ste krásavica :-).</p></div>
+        `,
+        date: "14. decembra 2026"
+    },
     {
         id: 4,
         title: "Čo sa deje s pokožkou v procese permanentného make-upu",
@@ -243,7 +281,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             description: post.excerpt,
             type: "article",
             url: `/blog/${post.slug}`,
-            images: [{ url: post.image, alt: post.title }],
+            ...(post.image ? { images: [{ url: post.image, alt: post.title }] } : {}),
         },
     };
 }
@@ -277,7 +315,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         "@type": "Article",
         headline: post.title,
         description: post.excerpt,
-        image: `https://viktorija.sk${post.image}`,
+        ...(post.image ? { image: `https://viktorija.sk${post.image}` } : {}),
         author: { "@type": "Person", name: "Viktorija Kendra" },
         publisher: {
             "@type": "Organization",
@@ -306,6 +344,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
                 {/* Article Header: Image Top, Title Below */}
                 <Reveal className="mb-16">
+                    {post.image && (
                     <div className="relative aspect-[21/7] max-h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/20 mb-10">
                         <LightboxImage
                             src={post.image}
@@ -315,6 +354,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                             priority
                         />
                     </div>
+                    )}
 
                     <div className="max-w-5xl">
                         <p className="font-montserrat text-gold uppercase tracking-[0.3em] text-xs mb-4">
@@ -349,12 +389,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                                     className="group/item flex items-center gap-6 p-4 rounded-xl hover:bg-white/5 transition-colors"
                                 >
                                     <div className="relative w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 border border-white/20">
-                                        <Image
-                                            src={recPost.image}
-                                            alt={recPost.title}
-                                            fill
-                                            className="object-cover group-hover/item:scale-110 transition-transform duration-500"
-                                        />
+                                        {recPost.image ? (
+                                            <Image
+                                                src={recPost.image}
+                                                alt={recPost.title}
+                                                fill
+                                                className="object-cover group-hover/item:scale-110 transition-transform duration-500"
+                                            />
+                                        ) : (
+                                            <div className="flex h-full w-full items-center justify-center bg-[#EEE3CE] font-marcellus text-lg tracking-widest text-[#1D0E22]">PMU</div>
+                                        )}
                                     </div>
                                     <div className="flex-grow">
                                         <h4 className="font-marcellus text-lg text-[#EEE3CE] group-hover/item:text-gold transition-colors duration-300 leading-snug">
